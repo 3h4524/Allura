@@ -1,0 +1,25 @@
+.studio-page .preview-lamp {
+  height: 260px;
+  margin: 0 0 17px;
+  background-color: #ead7bd !important;
+  background-image: url('/assets/allura-guide.png') !important;
+  background-size: auto 100% !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  border-radius: 0;
+}
+
+.studio-page .preview-lamp::before,
+.studio-page .preview-lamp::after,
+.studio-page .preview-lamp > div {
+  display: none !important;
+}
+
+body.gift-preview-modal-open .gallery-studio-page .studio-form {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.gift-preview-modal-open .gallery-studio-page .music-dropdown-menu {
+  display: none;
+}

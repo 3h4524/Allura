@@ -1,0 +1,11 @@
+.guide-craft .craft-image {
+  background-image: url('/assets/allura-guide.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-color: #ead7bd;
+}
+
+.guide-craft .craft-image > .lamp {
+  display: none;
+}

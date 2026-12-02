@@ -122,7 +122,7 @@ export default function GiftPreviewCard({
               style={{ objectPosition: position.x + '%' + ' ' + position.y + '%' }}
               onClick={() => onOpenImage?.(currentImage)}
             />
-          : <div className="preview-lamp"><div /></div>}
+          : <img src="/assets/allura-guide.png" alt="Allura lamp" className="default-preview-lamp" />}
         <button type="button" className="gallery-nav prev" onClick={() => moveImage(-1)} disabled={!images.length} aria-label={copy.previous}><ChevronLeft size={16} /></button>
         <button type="button" className="gallery-nav next" onClick={() => moveImage(1)} disabled={!images.length} aria-label={copy.next}><ChevronRight size={16} /></button>
       </div>
