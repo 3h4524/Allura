@@ -50,6 +50,21 @@ function EnglishProductView({ catalog, imageIndex, setImageIndex, variant, setVa
 }
 
 function EnglishAlluraProductView({ catalog, imageIndex, setImageIndex, variant, setVariantId, price, money, favorite, setFavorite, quantity, setQuantity, adding, addToCart, onNavigate, openContact, message }) {
+  useEffect(() => {
+    const title = document.querySelector('.allura-buy-card .product-title-row h1')
+    if (title && variant?.name) title.textContent = variant.name
+  }, [variant?.name])
+  useEffect(() => {
+    const actions = document.querySelector('.allura-buy-card .buy-actions')
+    const card = actions?.parentElement
+    if (!actions || !card || card.querySelector('.english-buy-now')) return undefined
+    const button = document.createElement('button')
+    button.className = 'buy-now english-buy-now'
+    button.textContent = 'Ask & buy  →'
+    button.addEventListener('click', () => openContact('form'))
+    actions.insertAdjacentElement('afterend', button)
+    return () => button.remove()
+  }, [openContact])
   activeAlluraVariantMenu = { variant, variants: catalog.variants, setVariantId, setImageIndex }
   useEffect(() => { if (variant?.imageIndex !== undefined && imageIndex !== variant.imageIndex) setImageIndex(variant.imageIndex) }, [variant?.id])
   const [stone, setStone] = useState('Natural diffuser stone')
@@ -103,6 +118,10 @@ function AlluraSelect({ label, value, options, onChange }) {
 }
 
 function AlluraProductView({ catalog, imageIndex, setImageIndex, variant, setVariantId, price, money, favorite, setFavorite, quantity, setQuantity, adding, addToCart, onNavigate, openContact, message }) {
+  useEffect(() => {
+    const title = document.querySelector('.allura-buy-card .product-title-row h1')
+    if (title && variant?.name) title.textContent = variant.name
+  }, [variant?.name])
   activeAlluraVariantMenu = { variant, variants: catalog.variants, setVariantId, setImageIndex }
   useEffect(() => { if (variant?.imageIndex !== undefined && imageIndex !== variant.imageIndex) setImageIndex(variant.imageIndex) }, [variant?.id])
   const [stone, setStone] = useState('Đá khuếch tán tự nhiên')
