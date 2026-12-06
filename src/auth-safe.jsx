@@ -214,7 +214,7 @@ export default function AuthSafe({ mode, onNavigate }) {
   return (
     <section className="auth-page">
       <div className="auth-visual">
-        <img src="/assets/allura-login-bg.png" alt={copy.alt} />
+        <img src="/assets/allura-login-newjpg.jpg" alt={copy.alt} />
         <div className="auth-visual-wash" />
         <div className="auth-visual-copy">
           <span>{copy.natural}<br />{copy.mindful}<br />{copy.connected}</span>
