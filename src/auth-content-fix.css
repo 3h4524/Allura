@@ -78,7 +78,7 @@
 .auth-success{color:#557b5b;background:#edf6ed;border:1px solid #cfe5d0;border-radius:8px;padding:10px;font-size:11px;line-height:1.5}
 
 /* Use the dedicated login artwork without the old baked-in visual copy. */
-.auth-visual { background: url('/assets/allura-login-bg.png') center center / cover no-repeat; }
+.auth-visual { background: url('/assets/allura-login-new.jpg') center center / cover no-repeat; }
 .auth-visual > img { opacity: 0; object-position: center center; }
 .auth-visual-copy { display: none; }
 @media (max-width: 700px) {
