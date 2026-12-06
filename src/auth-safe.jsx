@@ -6,10 +6,14 @@ import { useLanguage } from './language.jsx'
 const GOOGLE_AUTH_PENDING_KEY = 'allura:google-auth-pending'
 const ADMIN_LOGIN_ALIAS = 'admin'
 const ADMIN_EMAIL = 'admin@allura.dev'
+const GUEST_LOGIN_ALIAS = 'guest'
+const GUEST_EMAIL = 'guest@allura.dev'
 
 function normalizeLoginEmail(value) {
   const normalized = value.trim().toLowerCase()
-  return normalized === ADMIN_LOGIN_ALIAS ? ADMIN_EMAIL : normalized
+  if (normalized === ADMIN_LOGIN_ALIAS) return ADMIN_EMAIL
+  if (normalized === GUEST_LOGIN_ALIAS) return GUEST_EMAIL
+  return normalized
 }
 
 async function getPostLoginPath(user) {
@@ -44,7 +48,7 @@ export default function AuthSafe({ mode, onNavigate }) {
         email: 'EMAIL ADDRESS',
         password: 'PASSWORD',
         namePlaceholder: 'Your name',
-        emailPlaceholder: 'admin or name@example.com',
+        emailPlaceholder: 'admin, guest or name@example.com',
         passwordPlaceholder: 'Enter your password',
         showPassword: 'Show password',
         hidePassword: 'Hide password',
